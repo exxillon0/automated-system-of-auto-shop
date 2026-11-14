@@ -1,0 +1,89 @@
+@startuml
+' Диаграмма вариантов использования: веб-магазин запчастей для Tesla.
+' Каждый вариант назван глаголом и описывает одну задачу.
+' Рамка системы не используется (по требованию).
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam actorStyle awesome
+skinparam usecase {
+  BackgroundColor #DCE9F7
+  BorderColor #2C5F8D
+  ArrowColor #333333
+  FontName Arial
+}
+skinparam packageStyle rectangle
+skinparam nodesep 16
+skinparam ranksep 44
+skinparam ActorStereotypeFontStyle plain
+left to right direction
+
+actor "Гость" as G
+actor "Клиент" as C
+actor "Администратор" as A
+actor "Сервис\nкурсов валют" as R <<внешняя система>>
+actor "SMTP-сервер" as S <<внешняя система>>
+
+usecase "Зарегистрироваться" as UC1
+usecase "Подтвердить\nадрес e-mail" as UC2
+usecase "Просмотреть\nсписок запчастей" as UC3
+usecase "Просмотреть\nкарточку запчасти" as UC4
+usecase "Подобрать запчасти\nпо VIN" as UC5
+usecase "Сменить язык\nинтерфейса" as UC6
+
+usecase "Добавить автомобиль\nв гараж" as UC7
+usecase "Просмотреть список\nавтомобилей" as UC8
+usecase "Изменить автомобиль\nв гараже" as UC9
+usecase "Удалить автомобиль\nиз гаража" as UC10
+usecase "Добавить запчасть\nв корзину" as UC11
+usecase "Просмотреть корзину" as UC12
+usecase "Оформить заказ" as UC13
+usecase "Просмотреть список\nзаказов" as UC14
+
+usecase "Добавить запчасть\nв каталог" as UC15
+usecase "Изменить запчасть\nв каталоге" as UC16
+usecase "Удалить запчасть\nиз каталога" as UC17
+usecase "Импортировать каталог\nиз файла" as UC18
+usecase "Выгрузить каталог\nв файл" as UC19
+usecase "Сформировать отчёт" as UC20
+
+usecase "Получить курс валют" as UC21
+usecase "Получить уведомление\nо заказе" as UC22
+
+R -[hidden]down- G
+S -[hidden]down- C
+
+G --> UC1
+G --> UC3
+G --> UC4
+G --> UC5
+G --> UC6
+
+C --> UC7
+C --> UC8
+C --> UC9
+C --> UC10
+C --> UC11
+C --> UC12
+C --> UC13
+C --> UC14
+
+A --> UC15
+A --> UC16
+A --> UC17
+A --> UC18
+A --> UC19
+A --> UC20
+
+UC1 ..> UC2 : <<include>>
+UC13 ..> UC21 : <<include>>
+UC13 ..> UC22 : <<include>>
+
+UC21 --> R
+UC2 --> S
+UC22 --> S
+
+C <|-- G
+A <|-- C
+@enduml

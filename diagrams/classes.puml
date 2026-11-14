@@ -1,0 +1,120 @@
+@startuml
+' Диаграмма классов Flask-приложения: контроллеры, сервисы, DAO, модели. Без пакетов, вертикально.
+skinparam defaultFontName Liberation Sans
+skinparam defaultFontSize 15
+skinparam nodesep 16
+skinparam ranksep 26
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam class {
+  BackgroundColor white
+  BorderColor black
+  BorderThickness 1.5
+  ArrowColor black
+  FontStyle plain
+  FontName Liberation Sans
+  AttributeFontStyle plain
+  AttributeFontName Liberation Sans
+  StereotypeFontStyle plain
+}
+hide empty members
+hide circle
+top to bottom direction
+
+class garage_routes <<module>> {
+  + show_garage()
+  + add_car()
+  + delete_car()
+}
+
+class catalog_routes <<module>> {
+  + search_by_vin()
+  + show_part()
+}
+
+class cart_routes <<module>> {
+  + show_cart()
+  + add_to_cart()
+  + remove_cart_item()
+}
+
+class vin_service <<module>> {
+  + validate_vin()
+  + detect_model()
+}
+
+class search_service <<module>> {
+  + find_compatible_parts()
+}
+
+class cart_service <<module>> {
+  + add_item()
+  + check_stock()
+}
+
+class car_dao <<module>> {
+  + insert()
+  + delete()
+  + find_by_user()
+}
+
+class part_dao <<module>> {
+  + find_compatible()
+  + get_with_stock()
+}
+
+class cart_item_dao <<module>> {
+  + upsert()
+  + find_by_user()
+  + delete()
+}
+
+class User {
+  user_id
+  email
+  role
+  discount_percent
+}
+
+class Car {
+  car_id
+  user_id
+  vin
+  model
+  year
+}
+
+class Part {
+  part_id
+  sku
+  category_id
+  part_status
+  needs_coding
+  price
+}
+
+class CartItem {
+  cart_item_id
+  user_id
+  part_id
+  quantity
+}
+
+garage_routes ..> vin_service : вызывает
+garage_routes ..> car_dao : вызывает
+catalog_routes ..> vin_service : вызывает
+catalog_routes ..> search_service : вызывает
+cart_routes ..> cart_service : вызывает
+search_service ..> part_dao : вызывает
+search_service ..> cart_service : вызывает
+cart_service ..> cart_item_dao : вызывает
+car_dao ..> Car : возвращает
+part_dao ..> Part : возвращает
+cart_item_dao ..> CartItem : возвращает
+User "1" o-- "N" Car
+User "1" o-- "N" CartItem
+Part "1" o-- "N" CartItem
+
+@enduml

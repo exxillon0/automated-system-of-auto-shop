@@ -1,0 +1,47 @@
+@startuml
+' Диаграмма последовательности: подбор запчастей по VIN и добавление в корзину
+skinparam defaultFontName Liberation Sans
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam sequenceMessageAlign left
+skinparam maxMessageSize 100
+skinparam sequence {
+  ParticipantBackgroundColor #DCE9F7
+  ParticipantBorderColor #2C5F8D
+  LifeLineBorderColor #888888
+  ArrowColor #333333
+}
+autonumber
+
+actor "Клиент" as C
+participant "Веб-интерфейс" as UI
+participant "Контроллер" as K
+participant "DAO" as D
+database "MySQL" as DB
+
+C -> UI : ввести VIN
+UI -> K : подбор по VIN
+K -> K : проверить VIN\n(длина, WMI Tesla)
+
+alt VIN некорректен
+  K --> UI : ошибка ввода
+else VIN корректен
+  K -> D : найти совместимые детали
+  D -> DB : SELECT совместимости
+  DB --> D : детали, остатки
+  D --> K : детали
+  K --> UI : подбор готов
+  C -> UI : добавить в корзину
+  UI -> K : добавить
+  K -> D : проверить остаток
+  D -> DB : SELECT quantity
+  alt остатка мало
+    K --> UI : «нет в наличии»
+  else остаток есть
+    D -> DB : INSERT cart_item
+    D --> K : добавлено
+    K --> UI : корзина обновлена
+  end
+end
+@enduml

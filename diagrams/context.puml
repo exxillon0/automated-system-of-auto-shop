@@ -1,0 +1,23 @@
+@startuml
+!include <C4/C4_Context>
+skinparam defaultFontName Arial
+skinparam nodesep 8
+skinparam ranksep 40
+
+Person(guest, "Гость", "Каталог, подбор по VIN, регистрация")
+Person(client, "Клиент", "Гараж, корзина, заказы")
+Person(admin, "Администратор", "Каталог, склад, импорт и экспорт, отчёты")
+
+System(shop, "Магазин запчастей Tesla", "Веб-приложение на Flask: каталог, гараж, корзина, заказы")
+
+SystemDb_Ext(db, "MySQL", "Данные магазина")
+System_Ext(mail, "SMTP-сервер", "Письма подтверждения")
+System_Ext(rates, "Сервис курсов валют", "Курсы для цены заказа")
+
+Rel(guest, shop, "Каталог, подбор по VIN", "HTTPS, браузер")
+Rel(client, shop, "Гараж, корзина, заказы", "HTTPS, браузер")
+Rel(admin, shop, "Каталог, отчёты", "HTTPS, браузер")
+Rel(shop, db, "Чтение и запись данных", "SQL, PyMySQL")
+Rel(shop, mail, "Письма", "SMTP")
+Rel(shop, rates, "Запрос курса", "HTTPS, JSON")
+@enduml
