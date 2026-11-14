@@ -1,18 +1,19 @@
 @startuml
 !include <C4/C4_Context>
 skinparam defaultFontName Arial
+skinparam defaultFontSize 13
 skinparam nodesep 8
 skinparam ranksep 40
 
-Person(guest, "Гость", "Каталог, подбор по VIN, регистрация")
-Person(client, "Клиент", "Гараж, корзина, заказы")
-Person(admin, "Администратор", "Каталог, склад, импорт и экспорт, отчёты")
+Person(guest, "Гость", "Каталог,\nподбор по VIN")
+Person(client, "Клиент", "Гараж, корзина,\nзаказы")
+Person(admin, "Администратор", "Импорт, экспорт,\nотчёты")
 
-System(shop, "Магазин запчастей Tesla", "Веб-приложение на Flask: каталог, гараж, корзина, заказы")
+System(shop, "Магазин запчастей Tesla", "Веб-приложение\nна Flask")
 
 SystemDb_Ext(db, "MySQL", "Данные магазина")
-System_Ext(mail, "SMTP-сервер", "Письма подтверждения")
-System_Ext(rates, "Сервис курсов валют", "Курсы для цены заказа")
+System_Ext(mail, "SMTP-сервер", "Письма")
+System_Ext(rates, "Сервис курсов валют", "Курсы\nвалют")
 
 Rel(guest, shop, "Каталог, подбор по VIN", "HTTPS, браузер")
 Rel(client, shop, "Гараж, корзина, заказы", "HTTPS, браузер")

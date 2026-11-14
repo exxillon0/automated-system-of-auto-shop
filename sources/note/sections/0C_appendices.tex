@@ -1,11 +1,23 @@
-% Образец приложения. Запись в содержание делает \appendixtocline (см. preamble.tex).
+% Приложение А: физическая схема базы данных (лист А3, альбомная ориентация).
+% Приложение Б: SQL-скрипт создания схемы базы данных.
 \clearpage
 \phantomsection
 \begin{center}
 	\textbf{ПРИЛОЖЕНИЕ А}\\
 	(обязательное)\\
-	\textbf{Название приложения}
+	\textbf{Физическая схема базы данных}
 \end{center}
-\appendixtocline{Приложение А (обязательное) Название приложения}
+\appendixtocline{Приложение А (обязательное) Физическая схема базы данных}
 
-Содержимое приложения.
+\includepdf[pages=1,fitpaper=true]{attachments/tesla_parts/physical}
+
+\clearpage
+\phantomsection
+\begin{center}
+	\textbf{ПРИЛОЖЕНИЕ Б}\\
+	(обязательное)\\
+	\textbf{SQL-скрипт создания схемы базы данных}
+\end{center}
+\appendixtocline{Приложение Б (обязательное) SQL-скрипт создания схемы базы данных}
+
+\lstinputlisting[basicstyle=\footnotesize\ttfamily,frame=single,breaklines=true]{attachments/tesla_parts/schema.sql}

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="462.00pt" height="478.00pt" viewBox="0 0 462.00 478.00">
+<rect width="462.00" height="478.00" fill="white"/>
+<rect x="182.00" y="12.00" width="118.00" height="20.00" rx="10.00" ry="10.00" fill="none" stroke="black" stroke-width="1.5"/>
+<text x="241.00" y="25.15" text-anchor="middle" font-family="Arial" font-size="9" fill="black"><tspan x="241.00" dy="0.00">Начало</tspan></text>
+<rect x="182.00" y="45.00" width="118.00" height="40.00" fill="none" stroke="black" stroke-width="1.5"/>
+<text x="241.00" y="62.65" text-anchor="middle" font-family="Arial" font-size="9" fill="black"><tspan x="241.00" dy="0.00">Получить состав</tspan><tspan x="241.00" dy="11.00">корзины</tspan></text>
+<polygon points="241.00,98.00 300.00,118.00 241.00,138.00 182.00,118.00" fill="none" stroke="black" stroke-width="1.5"/>
+<text x="241.00" y="121.15" text-anchor="middle" font-family="Arial" font-size="9" fill="black"><tspan x="241.00" dy="0.00">Корзина пуста?</tspan></text>
+<rect x="320.00" y="151.00" width="118.00" height="40.00" fill="none" stroke="black" stroke-width="1.5"/>
+<text x="379.00" y="168.65" text-anchor="middle" font-family="Arial" font-size="9" fill="black"><tspan x="379.00" dy="0.00">Вывести сообщение о</tspan><tspan x="379.00" dy="11.00">пустой корзине</tspan></text>
+<polygon points="241.00,151.00 300.00,171.00 241.00,191.00 182.00,171.00" fill="none" stroke="black" stroke-width="1.5"/>
+<text x="241.00" y="174.15" text-anchor="middle" font-family="Arial" font-size="9" fill="black"><tspan x="241.00" dy="0.00">Всё в наличии?</tspan></text>
+<rect x="44.00" y="204.00" width="118.00" height="40.00" fill="none" stroke="black" stroke-width="1.5"/>
+<text x="103.00" y="221.65" text-anchor="middle" font-family="Arial" font-size="9" fill="black"><tspan x="103.00" dy="0.00">Вывести сообщение о</tspan><tspan x="103.00" dy="11.00">нехватке товара</tspan></text>
+<rect x="182.00" y="204.00" width="118.00" height="40.00" fill="none" stroke="black" stroke-width="1.5"/>
+<text x="241.00" y="221.65" text-anchor="middle" font-family="Arial" font-size="9" fill="black"><tspan x="241.00" dy="0.00">Рассчитать цену со</tspan><tspan x="241.00" dy="11.00">скидкой</tspan></text>
+<rect x="182.00" y="257.00" width="118.00" height="40.00" fill="none" stroke="black" stroke-width="1.5"/>
+<text x="241.00" y="274.65" text-anchor="middle" font-family="Arial" font-size="9" fill="black"><tspan x="241.00" dy="0.00">Создать заказ и его</tspan><tspan x="241.00" dy="11.00">позиции</tspan></text>
+<rect x="182.00" y="310.00" width="118.00" height="40.00" fill="none" stroke="black" stroke-width="1.5"/>
+<text x="241.00" y="327.65" text-anchor="middle" font-family="Arial" font-size="9" fill="black"><tspan x="241.00" dy="0.00">Зарезервировать</tspan><tspan x="241.00" dy="11.00">товары на складе</tspan></text>
+<rect x="182.00" y="363.00" width="118.00" height="40.00" fill="none" stroke="black" stroke-width="1.5"/>
+<text x="241.00" y="380.65" text-anchor="middle" font-family="Arial" font-size="9" fill="black"><tspan x="241.00" dy="0.00">Отправить</tspan><tspan x="241.00" dy="11.00">уведомление клиенту</tspan></text>
+<rect x="182.00" y="446.00" width="118.00" height="20.00" rx="10.00" ry="10.00" fill="none" stroke="black" stroke-width="1.5"/>
+<text x="241.00" y="459.15" text-anchor="middle" font-family="Arial" font-size="9" fill="black"><tspan x="241.00" dy="0.00">Конец</tspan></text>
+<polyline points="241.00,32.00 241.00,45.00" fill="none" stroke="black" stroke-width="1.5"/>
+<polyline points="241.00,85.00 241.00,98.00" fill="none" stroke="black" stroke-width="1.5"/>
+<text x="339.50" y="114.00" text-anchor="middle" font-family="Arial" font-size="9" fill="black">Да</text>
+<polyline points="300.00,118.00 379.00,118.00 379.00,151.00" fill="none" stroke="black" stroke-width="1.5"/>
+<polyline points="241.00,138.00 241.00,151.00" fill="none" stroke="black" stroke-width="1.5"/>
+<text x="250.00" y="147.50" text-anchor="start" font-family="Arial" font-size="9" fill="black">Нет</text>
+<text x="142.50" y="167.00" text-anchor="middle" font-family="Arial" font-size="9" fill="black">Нет</text>
+<polyline points="182.00,171.00 103.00,171.00 103.00,204.00" fill="none" stroke="black" stroke-width="1.5"/>
+<polyline points="241.00,191.00 241.00,204.00" fill="none" stroke="black" stroke-width="1.5"/>
+<text x="250.00" y="200.50" text-anchor="start" font-family="Arial" font-size="9" fill="black">Да</text>
+<polyline points="241.00,244.00 241.00,257.00" fill="none" stroke="black" stroke-width="1.5"/>
+<polyline points="241.00,297.00 241.00,310.00" fill="none" stroke="black" stroke-width="1.5"/>
+<polyline points="241.00,350.00 241.00,363.00" fill="none" stroke="black" stroke-width="1.5"/>
+<polyline points="241.00,403.00 241.00,446.00" fill="none" stroke="black" stroke-width="1.5"/>
+<polyline points="379.00,191.00 379.00,417.62 241.00,417.62" fill="none" stroke="black" stroke-width="1.5"/>
+<line x1="241.00" y1="417.62" x2="247.93" y2="421.62" stroke="black" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="241.00" y1="417.62" x2="247.93" y2="413.62" stroke="black" stroke-width="1.5" stroke-linecap="round"/>
+<polyline points="103.00,244.00 103.00,433.96 241.00,433.96" fill="none" stroke="black" stroke-width="1.5"/>
+<line x1="241.00" y1="433.96" x2="234.07" y2="429.96" stroke="black" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="241.00" y1="433.96" x2="234.07" y2="437.96" stroke="black" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

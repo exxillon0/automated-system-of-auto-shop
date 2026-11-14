@@ -1,0 +1,145 @@
+digraph G {
+ layout=neato; splines=spline; overlap=false; esep="+10";
+ node [shape=plaintext, fontname="Liberation Sans", fontsize=12];
+ edge [fontname="Liberation Sans", fontsize=9, color="#2C5F8D", penwidth=1.2];
+  user [label=<
+   <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3">
+    <TR><TD BGCOLOR="#2C5F8D"><FONT COLOR="white"><B>user</B> — Пользователь</FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">PK user_id</TD></TR>
+    <TR><TD ALIGN="LEFT">email (UQ)</TD></TR>
+    <TR><TD ALIGN="LEFT">password_hash</TD></TR>
+    <TR><TD ALIGN="LEFT">full_name, phone</TD></TR>
+    <TR><TD ALIGN="LEFT">role</TD></TR>
+    <TR><TD ALIGN="LEFT">discount_percent</TD></TR>
+    <TR><TD ALIGN="LEFT">locale</TD></TR>
+   </TABLE>>];
+  user [pos="172.79999999999998,0.0!"];
+  car [label=<
+   <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3">
+    <TR><TD BGCOLOR="#2C5F8D"><FONT COLOR="white"><B>car</B> — Автомобиль (Гараж)</FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">PK car_id</TD></TR>
+    <TR><TD ALIGN="LEFT">FK user_id</TD></TR>
+    <TR><TD ALIGN="LEFT">vin (UQ)</TD></TR>
+    <TR><TD ALIGN="LEFT">model, year</TD></TR>
+   </TABLE>>];
+  car [pos="172.79999999999998,-165.6!"];
+  category [label=<
+   <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3">
+    <TR><TD BGCOLOR="#2C5F8D"><FONT COLOR="white"><B>category</B> — Категория</FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">PK category_id</TD></TR>
+    <TR><TD ALIGN="LEFT">FK parent_id</TD></TR>
+    <TR><TD ALIGN="LEFT">name_ru, name_en</TD></TR>
+   </TABLE>>];
+  category [pos="0.0,0.0!"];
+  part [label=<
+   <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3">
+    <TR><TD BGCOLOR="#2C5F8D"><FONT COLOR="white"><B>part</B> — Запчасть</FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">PK part_id</TD></TR>
+    <TR><TD ALIGN="LEFT">FK category_id</TD></TR>
+    <TR><TD ALIGN="LEFT">sku (UQ)</TD></TR>
+    <TR><TD ALIGN="LEFT">name_ru, name_en</TD></TR>
+    <TR><TD ALIGN="LEFT">part_status</TD></TR>
+    <TR><TD ALIGN="LEFT">needs_coding</TD></TR>
+    <TR><TD ALIGN="LEFT">price, currency</TD></TR>
+   </TABLE>>];
+  part [pos="0.0,-165.6!"];
+  supplier [label=<
+   <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3">
+    <TR><TD BGCOLOR="#2C5F8D"><FONT COLOR="white"><B>supplier</B> — Поставщик</FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">PK supplier_id</TD></TR>
+    <TR><TD ALIGN="LEFT">name</TD></TR>
+    <TR><TD ALIGN="LEFT">contact_email, phone</TD></TR>
+    <TR><TD ALIGN="LEFT">city</TD></TR>
+   </TABLE>>];
+  supplier [pos="345.59999999999997,0.0!"];
+  stock_item [label=<
+   <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3">
+    <TR><TD BGCOLOR="#2C5F8D"><FONT COLOR="white"><B>stock_item</B> — Складской остаток</FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">PK stock_item_id</TD></TR>
+    <TR><TD ALIGN="LEFT">FK part_id</TD></TR>
+    <TR><TD ALIGN="LEFT">FK supplier_id</TD></TR>
+    <TR><TD ALIGN="LEFT">warehouse_code</TD></TR>
+    <TR><TD ALIGN="LEFT">quantity, reserved_quantity</TD></TR>
+   </TABLE>>];
+  stock_item [pos="0.0,-331.2!"];
+  part_compatibility [label=<
+   <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3">
+    <TR><TD BGCOLOR="#2C5F8D"><FONT COLOR="white"><B>part_compatibility</B> — Совместимость</FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">PK compatibility_id</TD></TR>
+    <TR><TD ALIGN="LEFT">FK part_id</TD></TR>
+    <TR><TD ALIGN="LEFT">model</TD></TR>
+    <TR><TD ALIGN="LEFT">vin_from, vin_to</TD></TR>
+   </TABLE>>];
+  part_compatibility [pos="172.79999999999998,-331.2!"];
+  cart_item [label=<
+   <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3">
+    <TR><TD BGCOLOR="#2C5F8D"><FONT COLOR="white"><B>cart_item</B> — Позиция корзины</FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">PK cart_item_id</TD></TR>
+    <TR><TD ALIGN="LEFT">FK user_id</TD></TR>
+    <TR><TD ALIGN="LEFT">FK part_id</TD></TR>
+    <TR><TD ALIGN="LEFT">quantity</TD></TR>
+   </TABLE>>];
+  cart_item [pos="345.59999999999997,-331.2!"];
+  customer_order [label=<
+   <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3">
+    <TR><TD BGCOLOR="#2C5F8D"><FONT COLOR="white"><B>customer_order</B> — Заказ</FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">PK order_id</TD></TR>
+    <TR><TD ALIGN="LEFT">FK user_id</TD></TR>
+    <TR><TD ALIGN="LEFT">status</TD></TR>
+    <TR><TD ALIGN="LEFT">total_price, currency</TD></TR>
+    <TR><TD ALIGN="LEFT">currency_rate</TD></TR>
+    <TR><TD ALIGN="LEFT">shipping_address</TD></TR>
+   </TABLE>>];
+  customer_order [pos="172.79999999999998,-496.79999999999995!"];
+  order_item [label=<
+   <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3">
+    <TR><TD BGCOLOR="#2C5F8D"><FONT COLOR="white"><B>order_item</B> — Позиция заказа</FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">PK order_item_id</TD></TR>
+    <TR><TD ALIGN="LEFT">FK order_id</TD></TR>
+    <TR><TD ALIGN="LEFT">FK part_id</TD></TR>
+    <TR><TD ALIGN="LEFT">quantity</TD></TR>
+    <TR><TD ALIGN="LEFT">unit_price</TD></TR>
+    <TR><TD ALIGN="LEFT">discount_percent</TD></TR>
+   </TABLE>>];
+  order_item [pos="172.79999999999998,-662.4!"];
+  currency_rate [label=<
+   <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3">
+    <TR><TD BGCOLOR="#2C5F8D"><FONT COLOR="white"><B>currency_rate</B> — Курс валют</FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">PK rate_id</TD></TR>
+    <TR><TD ALIGN="LEFT">currency (UQ)</TD></TR>
+    <TR><TD ALIGN="LEFT">rate_to_base</TD></TR>
+   </TABLE>>];
+  currency_rate [pos="345.59999999999997,-662.4!"];
+  import_log [label=<
+   <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3">
+    <TR><TD BGCOLOR="#2C5F8D"><FONT COLOR="white"><B>import_log</B> — Журнал импорта</FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">PK import_id</TD></TR>
+    <TR><TD ALIGN="LEFT">FK admin_id</TD></TR>
+    <TR><TD ALIGN="LEFT">file_name, file_format</TD></TR>
+    <TR><TD ALIGN="LEFT">direction, entity</TD></TR>
+    <TR><TD ALIGN="LEFT">rows_count</TD></TR>
+   </TABLE>>];
+  import_log [pos="345.59999999999997,-165.6!"];
+  report [label=<
+   <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3">
+    <TR><TD BGCOLOR="#2C5F8D"><FONT COLOR="white"><B>report</B> — Отчёт</FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">PK report_id</TD></TR>
+    <TR><TD ALIGN="LEFT">FK admin_id</TD></TR>
+    <TR><TD ALIGN="LEFT">report_type, file_format</TD></TR>
+    <TR><TD ALIGN="LEFT">file_path</TD></TR>
+   </TABLE>>];
+  report [pos="345.59999999999997,-496.79999999999995!"];
+  car -> user [label="N:1", arrowhead=crow, arrowtail=none, dir=both];
+  category -> category [label="N:1 родитель", arrowhead=crow, arrowtail=none, dir=both];
+  part -> category [label="N:1", arrowhead=crow, arrowtail=none, dir=both];
+  stock_item -> part [label="N:1", arrowhead=crow, arrowtail=none, dir=both];
+  stock_item -> supplier [label="N:1", arrowhead=crow, arrowtail=none, dir=both];
+  part_compatibility -> part [label="N:1", arrowhead=crow, arrowtail=none, dir=both];
+  cart_item -> user [label="N:1", arrowhead=crow, arrowtail=none, dir=both];
+  cart_item -> part [label="N:1", arrowhead=crow, arrowtail=none, dir=both];
+  customer_order -> user [label="N:1", arrowhead=crow, arrowtail=none, dir=both];
+  order_item -> customer_order [label="N:1", arrowhead=crow, arrowtail=none, dir=both];
+  order_item -> part [label="N:1", arrowhead=crow, arrowtail=none, dir=both];
+  import_log -> user [label="N:1 админ", arrowhead=crow, arrowtail=none, dir=both];
+  report -> user [label="N:1 админ", arrowhead=crow, arrowtail=none, dir=both];
+}

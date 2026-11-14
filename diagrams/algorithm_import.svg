@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="466.00pt" height="648.00pt" viewBox="0 0 466.00 648.00">
+<rect width="466.00" height="648.00" fill="white"/>
+<rect x="196.00" y="12.00" width="118.00" height="25.50" rx="12.75" ry="12.75" fill="none" stroke="black" stroke-width="1.5"/>
+<text x="255.00" y="27.90" text-anchor="middle" font-family="Arial" font-size="9" fill="black"><tspan x="255.00" dy="0.00">Начало</tspan></text>
+<polygon points="211.30,50.50 314.00,50.50 298.70,101.50 196.00,101.50" fill="none" stroke="black" stroke-width="1.5"/>
+<text x="255.00" y="68.15" text-anchor="middle" font-family="Arial" font-size="9" fill="black"><tspan x="255.00" dy="0.00">Выбрать файл</tspan><tspan x="255.00" dy="11.00">CSV, JSON или</tspan><tspan x="255.00" dy="11.00">XML</tspan></text>
+<rect x="196.00" y="114.50" width="118.00" height="51.00" fill="none" stroke="black" stroke-width="1.5"/>
+<text x="255.00" y="137.65" text-anchor="middle" font-family="Arial" font-size="9" fill="black"><tspan x="255.00" dy="0.00">Определить формат и</tspan><tspan x="255.00" dy="11.00">разобрать файл</tspan></text>
+<polygon points="255.00,178.50 314.00,204.00 255.00,229.50 196.00,204.00" fill="none" stroke="black" stroke-width="1.5"/>
+<text x="255.00" y="207.15" text-anchor="middle" font-family="Arial" font-size="9" fill="black"><tspan x="255.00" dy="0.00">Формат верен?</tspan></text>
+<rect x="64.00" y="242.50" width="118.00" height="51.00" fill="none" stroke="black" stroke-width="1.5"/>
+<text x="123.00" y="265.65" text-anchor="middle" font-family="Arial" font-size="9" fill="black"><tspan x="123.00" dy="0.00">Зафиксировать ошибку</tspan><tspan x="123.00" dy="11.00">формата в журнале</tspan></text>
+<polygon points="255.00,242.50 314.00,268.00 255.00,293.50 196.00,268.00" fill="none" stroke="black" stroke-width="1.5"/>
+<text x="255.00" y="271.15" text-anchor="middle" font-family="Arial" font-size="9" fill="black"><tspan x="255.00" dy="0.00">Есть записи?</tspan></text>
+<rect x="196.00" y="306.50" width="118.00" height="51.00" fill="none" stroke="black" stroke-width="1.5"/>
+<text x="255.00" y="329.65" text-anchor="middle" font-family="Arial" font-size="9" fill="black"><tspan x="255.00" dy="0.00">Проверить следующую</tspan><tspan x="255.00" dy="11.00">запись</tspan></text>
+<polygon points="255.00,370.50 314.00,396.00 255.00,421.50 196.00,396.00" fill="none" stroke="black" stroke-width="1.5"/>
+<text x="255.00" y="399.15" text-anchor="middle" font-family="Arial" font-size="9" fill="black"><tspan x="255.00" dy="0.00">Запись верна?</tspan></text>
+<rect x="64.00" y="434.50" width="118.00" height="51.00" fill="none" stroke="black" stroke-width="1.5"/>
+<text x="123.00" y="457.65" text-anchor="middle" font-family="Arial" font-size="9" fill="black"><tspan x="123.00" dy="0.00">Пропустить запись и</tspan><tspan x="123.00" dy="11.00">запомнить ошибку</tspan></text>
+<rect x="196.00" y="434.50" width="118.00" height="51.00" fill="none" stroke="black" stroke-width="1.5"/>
+<text x="255.00" y="457.65" text-anchor="middle" font-family="Arial" font-size="9" fill="black"><tspan x="255.00" dy="0.00">Добавить или обновить</tspan><tspan x="255.00" dy="11.00">запись</tspan></text>
+<rect x="196.00" y="516.50" width="118.00" height="51.00" fill="none" stroke="black" stroke-width="1.5"/>
+<text x="255.00" y="539.65" text-anchor="middle" font-family="Arial" font-size="9" fill="black"><tspan x="255.00" dy="0.00">Записать итоги</tspan><tspan x="255.00" dy="11.00">импорта в журнал</tspan></text>
+<rect x="196.00" y="610.50" width="118.00" height="25.50" rx="12.75" ry="12.75" fill="none" stroke="black" stroke-width="1.5"/>
+<text x="255.00" y="626.40" text-anchor="middle" font-family="Arial" font-size="9" fill="black"><tspan x="255.00" dy="0.00">Конец</tspan></text>
+<polyline points="255.00,37.50 255.00,50.50" fill="none" stroke="black" stroke-width="1.5"/>
+<polyline points="255.00,101.50 255.00,114.50" fill="none" stroke="black" stroke-width="1.5"/>
+<polyline points="255.00,165.50 255.00,178.50" fill="none" stroke="black" stroke-width="1.5"/>
+<text x="159.50" y="200.00" text-anchor="middle" font-family="Arial" font-size="9" fill="black">Нет</text>
+<polyline points="196.00,204.00 123.00,204.00 123.00,242.50" fill="none" stroke="black" stroke-width="1.5"/>
+<polyline points="255.00,229.50 255.00,242.50" fill="none" stroke="black" stroke-width="1.5"/>
+<text x="264.00" y="239.00" text-anchor="start" font-family="Arial" font-size="9" fill="black">Да</text>
+<polyline points="255.00,293.50 255.00,306.50" fill="none" stroke="black" stroke-width="1.5"/>
+<text x="264.00" y="303.00" text-anchor="start" font-family="Arial" font-size="9" fill="black">Да</text>
+<polyline points="255.00,357.50 255.00,370.50" fill="none" stroke="black" stroke-width="1.5"/>
+<text x="159.50" y="392.00" text-anchor="middle" font-family="Arial" font-size="9" fill="black">Нет</text>
+<polyline points="196.00,396.00 123.00,396.00 123.00,434.50" fill="none" stroke="black" stroke-width="1.5"/>
+<polyline points="255.00,421.50 255.00,434.50" fill="none" stroke="black" stroke-width="1.5"/>
+<text x="264.00" y="431.00" text-anchor="start" font-family="Arial" font-size="9" fill="black">Да</text>
+<text x="192.50" y="264.00" text-anchor="middle" font-family="Arial" font-size="9" fill="black">Нет</text>
+<polyline points="196.00,268.00 189.00,268.00 189.00,494.18 255.00,494.18 255.00,516.50" fill="none" stroke="black" stroke-width="1.5"/>
+<polyline points="255.00,485.50 255.00,509.68 24.00,509.68 24.00,236.00 255.00,236.00" fill="none" stroke="black" stroke-width="1.5"/>
+<line x1="255.00" y1="236.00" x2="248.07" y2="232.00" stroke="black" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="255.00" y1="236.00" x2="248.07" y2="240.00" stroke="black" stroke-width="1.5" stroke-linecap="round"/>
+<polyline points="123.00,485.50 123.00,509.68" fill="none" stroke="black" stroke-width="1.5"/>
+<polyline points="123.00,293.50 123.00,300.00 46.00,300.00 46.00,593.30 255.00,593.30" fill="none" stroke="black" stroke-width="1.5"/>
+<line x1="255.00" y1="593.30" x2="248.07" y2="589.30" stroke="black" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="255.00" y1="593.30" x2="248.07" y2="597.30" stroke="black" stroke-width="1.5" stroke-linecap="round"/>
+<polyline points="255.00,567.50 255.00,610.50" fill="none" stroke="black" stroke-width="1.5"/>
+</svg>
