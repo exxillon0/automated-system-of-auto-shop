@@ -37,11 +37,11 @@ FONT_REG = "/usr/share/fonts/liberation/LiberationSans-Regular.ttf"
 FONT_BOLD = "/usr/share/fonts/liberation/LiberationSans-Bold.ttf"
 
 FONT_SIZE = 9.5
-LINE_W = 2                # 2 px на итоговом изображении = 1,5 пт при печати
+LINE_W = 1                # 1 пт = 0,35 мм — СТП п. 3.2.3 (0,3…0,4 мм), одна толщина у контуров и линий
 LH = 11.5
 
 # --- геометрия (пункты, y вниз) -------------------------------------------
-W, H = 470, 700
+W, H = 470, 714
 TRUNK_CX, MAIN_W, DIA_W, TERM_W = 316, 170, 190, 140
 ERR_CX, ERR_W = 130, 140
 
@@ -65,25 +65,25 @@ def side(key, name):
 
 
 # центральный ствол
-node("start", "terminator", 10, 26, ["Начало"])
-node("inp", "io", 46, 38, ["Ввод адреса доставки", "и подтверждение заказа"])
-node("d1", "decision", 94, 54, ["Адрес почты", "подтверждён?"])
-node("p1", "process", 164, 38, ["Прочитать состав", "корзины клиента"])
-node("d2", "decision", 212, 54, ["Корзина не пуста?"])
-node("p2", "process", 282, 38, ["Заблокировать остатки", "выбранных деталей"])
-node("d3", "decision", 330, 54, ["Свободного остатка", "достаточно?"])
-node("p3", "process", 400, 38, ["Рассчитать стоимость", "с персональной скидкой"])
-node("p4", "process", 448, 38, ["Записать заказ, позиции", "и резерв остатков"])
-node("d4", "decision", 496, 54, ["Запись выполнена", "без ошибок?"])
-node("p5", "process", 566, 38, ["Зафиксировать транзакцию", "и очистить корзину"])
-node("out", "io", 614, 38, ["Вывести подтверждение", "с номером заказа"])
-node("end", "terminator", 662, 26, ["Конец"])
+node("start", "terminator", 8, 26, ["Начало"])
+node("inp", "io", 42, 38, ["Ввод адреса доставки", "и подтверждение заказа"])
+node("d1", "decision", 90, 54, ["Адрес почты", "подтверждён?"])
+node("p1", "process", 168, 38, ["Прочитать состав", "корзины клиента"])
+node("d2", "decision", 214, 54, ["Корзина не пуста?"])
+node("p2", "process", 292, 38, ["Заблокировать остатки", "выбранных деталей"])
+node("d3", "decision", 338, 54, ["Свободного остатка", "достаточно?"])
+node("p3", "process", 416, 38, ["Рассчитать стоимость", "с персональной скидкой"])
+node("p4", "process", 462, 38, ["Записать заказ, позиции", "и резерв остатков"])
+node("d4", "decision", 508, 54, ["Запись выполнена", "без ошибок?"])
+node("p5", "process", 586, 38, ["Зафиксировать транзакцию", "и очистить корзину"])
+node("out", "io", 632, 38, ["Вывести подтверждение", "с номером заказа"])
+node("end", "terminator", 680, 26, ["Конец"])
 
 # обходные ветви «Нет» — слева, на строку ниже своего ромба
-node("e_d1", "io", 164, 38, ["Сообщить о том, что", "адрес не подтверждён"], cx=ERR_CX, w=ERR_W)
-node("e_d2", "io", 282, 38, ["Сообщить, что", "корзина пуста"], cx=ERR_CX, w=ERR_W)
-node("e_d3", "io", 400, 38, ["Отменить заказ", "и сообщить", "о нехватке остатка"], cx=ERR_CX, w=ERR_W)
-node("e_d4", "io", 566, 38, ["Отменить заказ", "и сообщить", "об ошибке записи"], cx=ERR_CX, w=ERR_W)
+node("e_d1", "io", 168, 38, ["Сообщить о том, что", "адрес не подтверждён"], cx=ERR_CX, w=ERR_W)
+node("e_d2", "io", 292, 38, ["Сообщить, что", "корзина пуста"], cx=ERR_CX, w=ERR_W)
+node("e_d3", "io", 416, 38, ["Отменить заказ", "и сообщить", "о нехватке остатка"], cx=ERR_CX, w=ERR_W)
+node("e_d4", "io", 586, 38, ["Отменить заказ", "и сообщить", "об ошибке записи"], cx=ERR_CX, w=ERR_W)
 
 edges = []
 
@@ -94,13 +94,16 @@ def edge(a, b, pts=(), arrow=False, label=None, src=None, tgt=None):
 
 
 def no_branch(err, dec, merge_y):
-    """Ромб → влево → вниз → вход в блок СВЕРХУ; выход блока → вниз и ВПРАВО в ствол."""
+    """Ромб → влево (стрелка: направление не основное) → вниз в блок СВЕРХУ →
+    выход вниз и вправо в основную вертикаль (основное направление, без стрелки)."""
     left = side(dec, "left")
     e = nodes[err]
-    edge(left, (e["cx"], left[1]), [(e["cx"], left[1])], label="Нет", src=dec)
-    edge((e["cx"], left[1]), side(err, "top"), src=None, tgt=err)
+    mid_x = (left[0] + e["cx"]) / 2
+    edge(left, (mid_x, left[1]), label="Нет", src=dec, arrow=True)
+    edge((mid_x, left[1]), (e["cx"], left[1]))
+    edge((e["cx"], left[1]), side(err, "top"), tgt=err)
     edge(side(err, "bottom"), (e["cx"], merge_y), src=err)
-    edge((e["cx"], merge_y), (TRUNK_CX, merge_y), arrow=True)
+    edge((e["cx"], merge_y), (TRUNK_CX, merge_y))
 
 
 edge(side("start", "bottom"), side("inp", "top"), src="start", tgt="inp")
@@ -117,10 +120,10 @@ edge(side("p5", "bottom"), side("out", "top"), src="p5", tgt="out")
 edge(side("out", "bottom"), side("end", "top"), src="out", tgt="end")
 
 # возвраты входят в ствол в промежутках между блоками
-no_branch("e_d1", "d1", 208)
-no_branch("e_d2", "d2", 326)
-no_branch("e_d3", "d3", 444)
-no_branch("e_d4", "d4", 610)
+no_branch("e_d1", "d1", 210)
+no_branch("e_d2", "d2", 334)
+no_branch("e_d3", "d3", 458)
+no_branch("e_d4", "d4", 628)
 
 # ---------------------------------------------------------------- PIL / PNG
 img = Image.new("RGB", (W * S, H * S), "white")
@@ -197,9 +200,9 @@ for e in edges:
         continue
     ax, ay = e["a"]
     if e["label"] == "Нет":                     # над левым участком у угла ромба
-        d.text((sc(ax - 42), sc(ay - 15)), "Нет", font=F_LAB, fill=BLACK)
+        d.text((sc(ax - 26), sc(ay - 14)), "Нет", font=F_LAB, fill=BLACK)
     else:                                       # справа от вертикали под ромбом
-        d.text((sc(ax + 8), sc(ay + 4)), "Да", font=F_LAB, fill=BLACK)
+        d.text((sc(ax + 9), sc(ay + 7)), "Да", font=F_LAB, fill=BLACK)
 
 png = os.path.join(HERE, "algorithm_order.png")
 img.save(png, "PNG", dpi=(DPI, DPI))
