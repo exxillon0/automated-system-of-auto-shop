@@ -5,15 +5,20 @@
 
 Сделано по образцу /home/exxillon/Documents/algoritm/generate_gost_flowchart.py:
 те же символы (терминатор со скруглением, прямоугольник процесса, ромб решения,
-параллелограмм ввода-вывода), тот же принцип компоновки — центральный ствол
-сверху вниз, боковые ветви решений справа, сборная шина и один вход в «Конец».
+параллелограмм ввода-вывода) и та же компоновка — центральный ствол сверху вниз.
+
+Компоновка (требование заказчика: линии только вниз и вправо, справа линий нет):
+- обходные ветви «Нет» уходят влево, на строку ниже своего ромба, вход в блок сверху;
+- выход обходного блока — вниз и ВПРАВО в основную вертикаль со стрелкой (вариант 18а
+  из СТП: обходная ветвь «Нет» идёт влево вниз и входит сбоку в основную линию);
+- справа от ствола нет ни блоков, ни линий — сборной шины нет.
 
 Отличия от образца (требования СТП, см. Documents/algoritm/SKILL.md):
 1. Все блоки одной ширины и высоты, терминаторы вдвое ниже (uniform).
 2. Линии и текст только чёрные, блоки без заливки.
 3. Боковой блок стоит на строку ниже своего ромба, линия входит в него СВЕРХУ
    (в образце — сбоку).
-4. Стрелка одна: на входе сборной шины в основную линию перед «Конец».
+4. Стрелка в каждой точке возврата ветви в основную линию.
 5. Без имён переменных и SQL в текстах блоков.
 
 Выход: algorithm_order.png (216 dpi), algorithm_order.pdf, algorithm_order.drawio
@@ -36,19 +41,17 @@ LINE_W = 2                # 2 px на итоговом изображении = 
 LH = 11.5
 
 # --- геометрия (пункты, y вниз) -------------------------------------------
-W, H = 492, 750
-TRUNK_CX, MAIN_W, DIA_W, TERM_W = 190, 180, 190, 140
-ERR_CX, ERR_W = 380, 170
-BUS_X = 478
-Y_MERGE = 708
+W, H = 470, 700
+TRUNK_CX, MAIN_W, DIA_W, TERM_W = 316, 170, 190, 140
+ERR_CX, ERR_W = 130, 140
 
 nodes, order = {}, []
 
 
 def node(key, kind, y, h, lines, cx=TRUNK_CX, w=None):
     if w is None:
-        w = {"decision": DIA_W, "terminator": TERM_W,
-             "err": ERR_W}.get("err" if key.startswith("e_") else kind, MAIN_W)
+        w = {"decision": DIA_W, "terminator": TERM_W, "err": ERR_W}.get(
+            "err" if key.startswith("e_") else kind, MAIN_W)
     nodes[key] = dict(kind=kind, cx=cx, y=y, w=w, h=h, lines=lines)
     order.append(key)
 
@@ -62,25 +65,25 @@ def side(key, name):
 
 
 # центральный ствол
-node("start", "terminator", 14, 28, ["Начало"])
-node("inp", "io", 54, 40, ["Ввод адреса доставки", "и подтверждение заказа"])
-node("d1", "decision", 106, 56, ["Адрес почты", "не подтверждён?"])
-node("p1", "process", 180, 40, ["Прочитать состав", "корзины клиента"])
-node("d2", "decision", 232, 56, ["Корзина пуста?"])
-node("p2", "process", 306, 40, ["Заблокировать остатки", "выбранных деталей"])
-node("d3", "decision", 358, 56, ["Свободного остатка", "не хватает?"])
-node("p3", "process", 432, 40, ["Рассчитать стоимость", "с персональной скидкой"])
-node("p4", "process", 484, 40, ["Записать заказ, позиции", "и резерв остатков"])
-node("d4", "decision", 536, 56, ["Ошибка при записи", "заказа?"])
-node("p5", "process", 610, 40, ["Зафиксировать транзакцию", "и очистить корзину"])
-node("out", "io", 662, 40, ["Вывести подтверждение", "с номером заказа"])
-node("end", "terminator", 714, 28, ["Конец"])
+node("start", "terminator", 10, 26, ["Начало"])
+node("inp", "io", 46, 38, ["Ввод адреса доставки", "и подтверждение заказа"])
+node("d1", "decision", 94, 54, ["Адрес почты", "подтверждён?"])
+node("p1", "process", 164, 38, ["Прочитать состав", "корзины клиента"])
+node("d2", "decision", 212, 54, ["Корзина не пуста?"])
+node("p2", "process", 282, 38, ["Заблокировать остатки", "выбранных деталей"])
+node("d3", "decision", 330, 54, ["Свободного остатка", "достаточно?"])
+node("p3", "process", 400, 38, ["Рассчитать стоимость", "с персональной скидкой"])
+node("p4", "process", 448, 38, ["Записать заказ, позиции", "и резерв остатков"])
+node("d4", "decision", 496, 54, ["Запись выполнена", "без ошибок?"])
+node("p5", "process", 566, 38, ["Зафиксировать транзакцию", "и очистить корзину"])
+node("out", "io", 614, 38, ["Вывести подтверждение", "с номером заказа"])
+node("end", "terminator", 662, 26, ["Конец"])
 
-# боковые ветви («Да» — вправо), на строку ниже своего ромба
-node("e_d1", "io", 180, 40, ["Сообщить о неподтверждённом", "адресе почты"], cx=ERR_CX, w=ERR_W)
-node("e_d2", "io", 306, 40, ["Сообщить о том,", "что корзина пуста"], cx=ERR_CX, w=ERR_W)
-node("e_d3", "io", 432, 40, ["Отменить заказ и сообщить", "о нехватке остатка"], cx=ERR_CX, w=ERR_W)
-node("e_d4", "io", 610, 40, ["Отменить заказ и сообщить", "об ошибке записи"], cx=ERR_CX, w=ERR_W)
+# обходные ветви «Нет» — слева, на строку ниже своего ромба
+node("e_d1", "io", 164, 38, ["Сообщить о том, что", "адрес не подтверждён"], cx=ERR_CX, w=ERR_W)
+node("e_d2", "io", 282, 38, ["Сообщить, что", "корзина пуста"], cx=ERR_CX, w=ERR_W)
+node("e_d3", "io", 400, 38, ["Отменить заказ", "и сообщить", "о нехватке остатка"], cx=ERR_CX, w=ERR_W)
+node("e_d4", "io", 566, 38, ["Отменить заказ", "и сообщить", "об ошибке записи"], cx=ERR_CX, w=ERR_W)
 
 edges = []
 
@@ -90,35 +93,34 @@ def edge(a, b, pts=(), arrow=False, label=None, src=None, tgt=None):
                       src=src, tgt=tgt))
 
 
-def yes_branch(err, dec, label="Да"):
-    """Ромб → вправо → вниз → вход в боковой блок СВЕРХУ; выход блока → шина."""
-    d, e = nodes[dec], nodes[err]
-    start = side(dec, "right")
-    edge(start, (e["cx"], start[1]), [(e["cx"], start[1])], label=label, src=dec)
-    edge((e["cx"], start[1]), side(err, "top"), src=None, tgt=err)
-    edge(side(err, "right"), (BUS_X, side(err, "right")[1]), src=err)
+def no_branch(err, dec, merge_y):
+    """Ромб → влево → вниз → вход в блок СВЕРХУ; выход блока → вниз и ВПРАВО в ствол."""
+    left = side(dec, "left")
+    e = nodes[err]
+    edge(left, (e["cx"], left[1]), [(e["cx"], left[1])], label="Нет", src=dec)
+    edge((e["cx"], left[1]), side(err, "top"), src=None, tgt=err)
+    edge(side(err, "bottom"), (e["cx"], merge_y), src=err)
+    edge((e["cx"], merge_y), (TRUNK_CX, merge_y), arrow=True)
 
 
 edge(side("start", "bottom"), side("inp", "top"), src="start", tgt="inp")
 edge(side("inp", "bottom"), side("d1", "top"), src="inp", tgt="d1")
-edge(side("d1", "bottom"), side("p1", "top"), label="Нет", src="d1", tgt="p1")
+edge(side("d1", "bottom"), side("p1", "top"), label="Да", src="d1", tgt="p1")
 edge(side("p1", "bottom"), side("d2", "top"), src="p1", tgt="d2")
-edge(side("d2", "bottom"), side("p2", "top"), label="Нет", src="d2", tgt="p2")
+edge(side("d2", "bottom"), side("p2", "top"), label="Да", src="d2", tgt="p2")
 edge(side("p2", "bottom"), side("d3", "top"), src="p2", tgt="d3")
-edge(side("d3", "bottom"), side("p3", "top"), label="Нет", src="d3", tgt="p3")
+edge(side("d3", "bottom"), side("p3", "top"), label="Да", src="d3", tgt="p3")
 edge(side("p3", "bottom"), side("p4", "top"), src="p3", tgt="p4")
 edge(side("p4", "bottom"), side("d4", "top"), src="p4", tgt="d4")
-edge(side("d4", "bottom"), side("p5", "top"), label="Нет", src="d4", tgt="p5")
+edge(side("d4", "bottom"), side("p5", "top"), label="Да", src="d4", tgt="p5")
 edge(side("p5", "bottom"), side("out", "top"), src="p5", tgt="out")
 edge(side("out", "bottom"), side("end", "top"), src="out", tgt="end")
 
-for err, dec in (("e_d1", "d1"), ("e_d2", "d2"), ("e_d3", "d3"), ("e_d4", "d4")):
-    yes_branch(err, dec)
-
-# сборная шина: вертикаль по правому краю, один вход в ствол со стрелкой
-joins = sorted(side(k, "right")[1] for k in ("e_d1", "e_d2", "e_d3", "e_d4"))
-edge((BUS_X, joins[0]), (BUS_X, Y_MERGE), src=None)
-edge((BUS_X, Y_MERGE), (TRUNK_CX, Y_MERGE), arrow=True)
+# возвраты входят в ствол в промежутках между блоками
+no_branch("e_d1", "d1", 208)
+no_branch("e_d2", "d2", 326)
+no_branch("e_d3", "d3", 444)
+no_branch("e_d4", "d4", 610)
 
 # ---------------------------------------------------------------- PIL / PNG
 img = Image.new("RGB", (W * S, H * S), "white")
@@ -187,23 +189,23 @@ for e in edges:
     for i in range(len(sp) - 1):
         d.line([sp[i], sp[i + 1]], fill=BLACK, width=LW)
     if e["arrow"]:
-        arrow_head(pts[-2], pts[-1], size=9)
+        arrow_head(pts[-2], pts[-1], size=7)
 
 # подписи ветвей
 for e in edges:
     if not e["label"]:
         continue
     ax, ay = e["a"]
-    if e["label"] == "Да":                      # над горизонтальным участком у угла ромба
-        d.text((sc(ax + 6), sc(ay - 14)), "Да", font=F_LAB, fill=BLACK)
+    if e["label"] == "Нет":                     # над левым участком у угла ромба
+        d.text((sc(ax - 42), sc(ay - 15)), "Нет", font=F_LAB, fill=BLACK)
     else:                                       # справа от вертикали под ромбом
-        d.text((sc(ax + 8), sc(ay + 7)), "Нет", font=F_LAB, fill=BLACK)
+        d.text((sc(ax + 8), sc(ay + 4)), "Да", font=F_LAB, fill=BLACK)
 
 png = os.path.join(HERE, "algorithm_order.png")
 img.save(png, "PNG", dpi=(DPI, DPI))
 
 pdf = os.path.join(HERE, "algorithm_order.pdf")
-subprocess.run(["convert", png, "-units", "PixelsPerInch", "-density", str(DPI),
+subprocess.run(["magick", png, "-units", "PixelsPerInch", "-density", str(DPI),
                 "-compress", "zip", pdf], check=True)
 
 # ---------------------------------------------------------------- draw.io
